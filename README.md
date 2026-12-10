@@ -1,91 +1,33 @@
-**📦 Retail Demand Forecasting using Machine Learning**
-**📌 Overview**
+# Retail Sales Forecasting
 
-This project focuses on predicting future retail demand using machine learning models. By analyzing historical sales data, the model helps businesses forecast product demand, optimize inventory, and improve operational efficiency.
+This project explores historical retail sales and builds a short-horizon time-series forecast using ARIMA.
 
-**🎯 Problem Statement**
+## Notebooks
 
-Retail businesses face challenges like:
+- [Original notebook](Retailed%20Demand%20Forecasting%20Using%20ML.ipynb): initial sales trend analysis and ARIMA experiments.
+- [Improved evaluation notebook](Retail_Sales_ARIMA_Evaluation.ipynb): a chronological 30-day holdout, naive and seasonal-naive baselines, ARIMA comparison, MAE/RMSE/MAPE, and a 30-day future forecast.
 
-Overstocking
-Stockouts
-Demand uncertainty
+## Dataset used by the notebook
 
-This project aims to:
+The notebook downloads the `rohitsahoo/sales-forecasting` dataset through KaggleHub and reads its `train.csv` file. It uses `Order Date` and `Sales` columns, aggregates order rows to daily total sales, and fills missing calendar dates with zero. This workflow is therefore an order-level daily sales series; it does not currently build separate forecasts for store-item combinations.
 
-Predict future sales accurately
-Identify trends and seasonality
-Improve inventory planning
-**📊 Dataset**
-Sales Forecasting Dataset
-Contains:
-Date
-Store
-Item
-Sales
-**🏗️ Project Architecture**
-Raw Sales Data
-        ↓
-Data Preprocessing
-(Missing Values, Date Conversion)
-        ↓
-Feature Engineering
-(Year, Month, Day, Lag Features)
-        ↓
-Train-Test Split
-(Time-Based Split)
-        ↓
-Model Training
-(Linear Regression / Random Forest)
-        ↓
-Model Evaluation
-(RMSE, MAE)
-        ↓
-Forecasting Output
-(Future Sales Prediction)
-**⚙️ Approach**
-1. Data Preprocessing
-Converted date column to datetime
-Sorted data by time
-Checked missing values
-2. Feature Engineering
-Extracted:
-Year
-Month
-Day
-Created lag features for time dependency
+## Workflow
 
-**👉 Why?**
-Captures trend and seasonality
+1. Download and validate the dataset.
+2. Parse order dates and aggregate sales by day.
+3. Create a chronological train/test split using the final 30 calendar days.
+4. Compare a last-value naive baseline, a seven-day seasonal-naive baseline, and ARIMA(1,1,1).
+5. Evaluate on the holdout using MAE, RMSE, and MAPE (excluding zero actual values from MAPE).
+6. Refit ARIMA on all available data and forecast the next 30 calendar days.
 
-3. Train-Test Split
-Used time-based split (not random)
+## Run
 
-**👉 Why?**
-To maintain real-world forecasting scenario
+Open `Retail_Sales_ARIMA_Evaluation.ipynb` in Jupyter or Google Colab and run the cells in order. KaggleHub may require Kaggle access/configuration depending on the environment.
 
-4. Model Training
-Applied:
-Linear Regression
-Random Forest
-5. Model Evaluation
-Metrics used:
-RMSE (Root Mean Squared Error)
-MAE (Mean Absolute Error)
-**📈 Results**
-Successfully predicted future demand trends
-Improved forecasting accuracy
-Enabled better inventory planning
-**🚀 Features**
-End-to-end ML pipeline
-Time-series feature engineering
-Real-world retail dataset
-Scalable forecasting solution
-**🛠️ Tech Stack**
-Python
-Pandas, NumPy
-Scikit-learn
-Matplotlib, Seaborn
-**▶️ How to Run**
-pip install -r requirements.txt
-python main.py
+## Tools
+
+Python, KaggleHub, pandas, NumPy, Matplotlib, statsmodels, scikit-learn.
+
+## Limitations
+
+Filling missing dates with zero assumes no recorded order means zero sales. The holdout is a simple benchmark; rolling-origin validation and additional seasonal models would strengthen the analysis. Metrics are generated when the notebook runs and are not hard-coded here. Forecasts are educational estimates, not operational demand commitments.
